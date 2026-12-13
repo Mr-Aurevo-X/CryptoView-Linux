@@ -23,8 +23,8 @@ A local crypto journal: news, prices, coin pages and market analyses. No price p
 Flatpak is the only Linux format (app ID `org.mraurevox.CryptoView`, GNOME 51 runtime). Download `org.mraurevox.CryptoView-<version>.flatpak` from the [latest release](https://github.com/Mr-Aurevo-X/CryptoView-Linux/releases/latest), check its SHA-256 against the release notes, and install it:
 
 ```bash
-sha256sum org.mraurevox.CryptoView-0.5.0.flatpak
-flatpak install --user org.mraurevox.CryptoView-0.5.0.flatpak
+sha256sum org.mraurevox.CryptoView-0.5.1.flatpak
+flatpak install --user org.mraurevox.CryptoView-0.5.1.flatpak
 flatpak run org.mraurevox.CryptoView
 ```
 
