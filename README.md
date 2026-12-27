@@ -1,12 +1,12 @@
 # CryptoView for Linux
 
-[![Release](https://img.shields.io/github/v/release/Mr-Aurevo-X/CryptoView-Linux?style=flat-square)](https://github.com/Mr-Aurevo-X/CryptoView-Linux/releases/latest)
+[![Release](https://img.shields.io/github/v/release/MrAurevo/CryptoView-Linux?style=flat-square)](https://github.com/MrAurevo/CryptoView-Linux/releases/latest)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 [![Platform: Linux (Flatpak)](https://img.shields.io/badge/platform-Linux%20(Flatpak)-555?style=flat-square)](#install-on-linux-flatpak)
 
 The Linux edition of **CryptoView**, a Mr-Aurevo-X "View" app: a local news reader with a neutral read and visible sources. It reads public feeds, groups articles about the same story, and shows whether a story was cross-checked by at least two distinct outlets. It does not write, summarise or rank the news, and it gives no investment advice.
 
-This repository holds the Linux code and its releases: the app (`apps/cryptoview`), the shared ViewKit core it needs (`packages/core`, `crates/viewkit-platform`) and the Flatpak packaging. The source of all three View apps, with Windows and Android, is [Mr-Aurevo-X/ViewKit](https://github.com/Mr-Aurevo-X/ViewKit).
+This repository holds the Linux code and its releases: the app (`apps/cryptoview`), the shared ViewKit core it needs (`packages/core`, `crates/viewkit-platform`) and the Flatpak packaging. The source of all three View apps, with Windows and Android, is [MrAurevo/ViewKit](https://github.com/MrAurevo/ViewKit).
 
 ![CryptoView: prices page](docs/screenshots/cryptoview.png)
 
@@ -24,7 +24,7 @@ A local crypto journal: news, prices, coin pages and market analyses. No price p
 
 ## Install on Linux (Flatpak)
 
-Flatpak is the only Linux format (app ID `org.mraurevox.CryptoView`, GNOME 51 runtime). Download `org.mraurevox.CryptoView-<version>.flatpak` from the [latest release](https://github.com/Mr-Aurevo-X/CryptoView-Linux/releases/latest), check its SHA-256 against the release notes, and install it:
+Flatpak is the only Linux format (app ID `org.mraurevox.CryptoView`, GNOME 51 runtime). Download `org.mraurevox.CryptoView-<version>.flatpak` from the [latest release](https://github.com/MrAurevo/CryptoView-Linux/releases/latest), check its SHA-256 against the release notes, and install it:
 
 ```bash
 sha256sum org.mraurevox.CryptoView-0.5.2.flatpak
@@ -64,7 +64,7 @@ No account, no telemetry, no Mr-Aurevo-X server. Every request goes straight fro
 
 ## Support the project
 
-If the app saves you time, you can support the author: https://github.com/Mr-Aurevo-X#user-content-support. Donations are voluntary and are not a license fee. They do not buy support, updates or any right; see [TERMS.md](apps/cryptoview/TERMS.md).
+If the app saves you time, you can support the author: https://mraurevo.com/#support. Donations are voluntary and are not a license fee. They do not buy support, updates or any right; see [TERMS.md](apps/cryptoview/TERMS.md).
 
 ## Security
 
@@ -88,4 +88,4 @@ Copyright © 2026 Mr-Aurevo-X
 
 ---
 
-https://mr-aurevo-x.github.io
+https://mraurevo.com
