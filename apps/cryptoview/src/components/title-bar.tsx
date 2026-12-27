@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { t } from "@/i18n";
+import { APP_VERSION } from "@/lib/appVersion";
 import type { UiLang } from "@/lib/types";
 
 function inDesktop(): boolean {
@@ -55,6 +56,7 @@ export function TitleBar({ view, ui }: { view: string; ui: UiLang }) {
       <div className="titlebar-drag" data-tauri-drag-region>
         <img src="/favicon.png" width={16} height={16} alt="" />
         <strong>CryptoView</strong>
+        <span className="titlebar-version">{APP_VERSION}</span>
         <span className="titlebar-sep" aria-hidden="true">
           ·
         </span>
