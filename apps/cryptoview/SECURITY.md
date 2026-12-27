@@ -53,7 +53,7 @@ Préférez une **advisory privée** GitHub. Ne publiez pas de détails d'exploit
 - Strict Content Security Policy in `src-tauri/tauri.conf.json`: the window loads only its own files; network calls go through Rust
 - Feed URLs must be public HTTPS hosts (no localhost, private address or credentials); market, translation and GitHub hosts are allowlisted in `src-tauri/src/lib.rs`
 - Feed text is shown as text, never injected as HTML
-- External links open in the default browser, HTTPS only, never inside the app window; the release link shown by the version check must point to `Mr-Aurevo-X/CryptoView-Releases`
+- External links open in the default browser, HTTPS only, never inside the app window; the release link shown by the version check must point to `CryptoView-Releases` (Windows) or `CryptoView-Linux` (Linux), owned by `Mr-Aurevo-X` or `MrAurevo`
 - No in-app download or install of updates
 
 ## Dependencies

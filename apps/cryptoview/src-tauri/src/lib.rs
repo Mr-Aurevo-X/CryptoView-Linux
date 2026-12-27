@@ -775,6 +775,10 @@ async fn read_fear_greed(app: tauri::AppHandle, force: bool) -> Result<MarketFil
 const RELEASES_REPO: &str = "Mr-Aurevo-X/CryptoView-Releases";
 #[cfg(target_os = "linux")]
 const RELEASES_REPO: &str = "Mr-Aurevo-X/CryptoView-Linux";
+/// Propriétaires acceptés pour la page de release. Les dépôts passent de Mr-Aurevo-X à
+/// MrAurevo : GitHub redirige l'ancienne adresse et `html_url` porte alors le nouveau nom.
+/// Noms exacts, comparés en minuscules. L'adresse demandée ne change pas.
+const RELEASE_OWNERS: [&str; 2] = ["mr-aurevo-x", "mraurevo"];
 const GITHUB_API_HOST: &str = "api.github.com";
 
 /// Réglage partagé par toutes les apps Mr-Aurevo-X : `%LOCALAPPDATA%` sous Windows,
@@ -818,13 +822,18 @@ fn release_url_ok(raw: &str) -> bool {
     let Ok(url) = Url::parse(raw) else {
         return false;
     };
+    let repo = RELEASES_REPO
+        .rsplit('/')
+        .next()
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+    let path = url.path().to_ascii_lowercase();
     url.scheme() == "https"
         && url.host_str() == Some("github.com")
         && url.port().is_none()
-        && url.path().to_ascii_lowercase().starts_with(&format!(
-            "/{}/releases/",
-            RELEASES_REPO.to_ascii_lowercase()
-        ))
+        && RELEASE_OWNERS
+            .iter()
+            .any(|owner| path.starts_with(&format!("/{owner}/{repo}/releases/")))
 }
 
 #[derive(Serialize)]
@@ -1095,6 +1104,36 @@ mod tests {
         assert!(!super::release_url_ok(
             "https://evil.example/Mr-Aurevo-X/CryptoView-Releases/releases/x"
         ));
+    }
+
+    /// Après le transfert du dépôt, GitHub redirige l'API et la page porte le nouveau propriétaire.
+    #[test]
+    fn release_page_may_be_at_the_new_owner() {
+        let repo = super::RELEASES_REPO.rsplit('/').next().unwrap();
+        for owner in ["Mr-Aurevo-X", "MrAurevo", "mr-aurevo-x", "MRAUREVO"] {
+            let page = format!("https://github.com/{owner}/{repo}/releases/tag/v9.0.0");
+            assert!(super::release_url_ok(&page), "{page}");
+        }
+        for bad in [
+            format!("https://github.com/mr-aurevo/{repo}/releases/tag/v9.0.0"),
+            format!("https://github.com/mraurevox/{repo}/releases/tag/v9.0.0"),
+            format!("https://github.com/mraurevo-x/{repo}/releases/tag/v9.0.0"),
+            format!("https://github.com/evil/MrAurevo/{repo}/releases/tag/v9.0.0"),
+            format!("https://github.com.evil.example/MrAurevo/{repo}/releases/tag/v9.0.0"),
+            format!("https://github.com@evil.example/MrAurevo/{repo}/releases/tag/v9.0.0"),
+            format!("https://github.com:8443/MrAurevo/{repo}/releases/tag/v9.0.0"),
+            format!("http://github.com/MrAurevo/{repo}/releases/tag/v9.0.0"),
+            format!("https://github.com/MrAurevo/{repo}-evil/releases/tag/v9.0.0"),
+            format!("https://github.com/MrAurevo/{repo}/../../evil/x/releases/tag/v9.0.0"),
+            format!("https://github.com/MrAurevo/{repo}/issues/1"),
+            "https://github.com/MrAurevo/CryptoView/releases/tag/v9.0.0".to_string(),
+        ] {
+            assert!(!super::release_url_ok(&bad), "{bad}");
+        }
+        // Réponse de l'API pour un dépôt transféré : une seule redirection, sur le même hôte.
+        let moved = Url::parse("https://api.github.com/repositories/123/releases/latest").unwrap();
+        assert!(super::url_shape_ok(&moved));
+        assert_eq!(moved.host_str(), Some(super::GITHUB_API_HOST));
     }
 
     #[test]
