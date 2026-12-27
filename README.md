@@ -8,6 +8,10 @@ The Linux edition of **CryptoView**, a Mr-Aurevo-X "View" app: a local news read
 
 This repository holds the Linux code and its releases: the app (`apps/cryptoview`), the shared ViewKit core it needs (`packages/core`, `crates/viewkit-platform`) and the Flatpak packaging. The source of all three View apps, with Windows and Android, is [Mr-Aurevo-X/ViewKit](https://github.com/Mr-Aurevo-X/ViewKit).
 
+![CryptoView: prices page](docs/screenshots/cryptoview.png)
+
+*Prices page. Example screenshot: public market prices from the day it was taken, no personal data.*
+
 ## Features
 
 A local crypto journal: news, prices, coin pages and market analyses. No price prediction, no investment advice.
