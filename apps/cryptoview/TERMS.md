@@ -8,9 +8,9 @@ The license is the GNU General Public License, version 3 or later (`LICENSE`). T
 
 ## 1. License and official builds
 
-CryptoView is free software under GPL-3.0-or-later. Source code: https://github.com/Mr-Aurevo-X/ViewKit (`apps/cryptoview`).
+CryptoView is free software under GPL-3.0-or-later. Source code: https://github.com/MrAurevo/ViewKit (`apps/cryptoview`).
 
-Official binaries: the GitHub Releases of `Mr-Aurevo-X/CryptoView-Releases`. On Linux, the only official format is the Flatpak `org.mraurevox.CryptoView`, published on the GitHub Releases of `Mr-Aurevo-X/CryptoView-Linux`. Versions 0.3.1 and earlier were published under the PolyForm Noncommercial License 1.0.0 and remain under that license.
+Official binaries: the GitHub Releases of `MrAurevo/CryptoView-Releases`. On Linux, the only official format is the Flatpak `org.mraurevox.CryptoView`, published on the GitHub Releases of `MrAurevo/CryptoView-Linux`. Versions 0.3.1 and earlier were published under the PolyForm Noncommercial License 1.0.0 and remain under that license.
 
 Copies must keep the copyright notices, the source headers and the legal texts, as the GPL requires. Names and logos: see `TRADEMARK.md`.
 

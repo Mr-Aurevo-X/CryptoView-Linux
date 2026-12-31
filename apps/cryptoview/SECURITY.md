@@ -11,10 +11,10 @@ Outbound network (when it happens):
 - Public RSS / Atom feeds listed in Settings › Sources, including feeds the user adds (HTTPS, public hosts only)
 - Market data: `api.coingecko.com`, coin logos from `coin-images.coingecko.com`, Fear & Greed index from `api.alternative.me`
 - Translation of a foreign-language title or excerpt (`api.mymemory.translated.net`)
-- Version check: reads the latest release of https://github.com/Mr-Aurevo-X/CryptoView-Releases on `api.github.com` (can be turned off in Settings). Nothing is downloaded or installed by the app
+- Version check: reads the latest release of https://github.com/MrAurevo/CryptoView-Releases on `api.github.com` (can be turned off in Settings). Nothing is downloaded or installed by the app
 - Article and release pages the user opens by clicking
 
-Official builds: only the Releases of **https://github.com/Mr-Aurevo-X/CryptoView-Releases**.  
+Official builds: only the Releases of **https://github.com/MrAurevo/CryptoView-Releases**.  
 Forks / modified copies are **not** covered by this policy.
 
 ## Périmètre (FR)
@@ -43,7 +43,7 @@ Builds officielles uniquement : Releases de CryptoView-Releases. Les forks modif
 ## Reporting / Signalement
 
 Prefer a **private GitHub Security Advisory** on the source repository:  
-https://github.com/Mr-Aurevo-X/ViewKit/security/advisories/new
+https://github.com/MrAurevo/ViewKit/security/advisories/new
 
 Do **not** open a public issue or pull request with exploit details.  
 Préférez une **advisory privée** GitHub. Ne publiez pas de détails d'exploit en issue / PR.

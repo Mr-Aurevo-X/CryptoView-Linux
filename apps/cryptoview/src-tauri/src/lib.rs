@@ -189,7 +189,7 @@ fn client() -> Result<reqwest::Client, String> {
         .user_agent(concat!(
             "CryptoView/",
             env!("CARGO_PKG_VERSION"),
-            " (+https://github.com/Mr-Aurevo-X/ViewKit)"
+            " (+https://github.com/MrAurevo/ViewKit)"
         ))
         .default_headers({
             let mut headers = reqwest::header::HeaderMap::new();
@@ -772,12 +772,11 @@ async fn read_fear_greed(app: tauri::AppHandle, force: bool) -> Result<MarketFil
 /// Dépôt lu par la vérification de version : installateurs Windows sur
 /// `CryptoView-Releases`, Flatpak sur `CryptoView-Linux` (opt-in sous Linux).
 #[cfg(not(target_os = "linux"))]
-const RELEASES_REPO: &str = "Mr-Aurevo-X/CryptoView-Releases";
+const RELEASES_REPO: &str = "MrAurevo/CryptoView-Releases";
 #[cfg(target_os = "linux")]
-const RELEASES_REPO: &str = "Mr-Aurevo-X/CryptoView-Linux";
-/// Propriétaires acceptés pour la page de release. Les dépôts passent de Mr-Aurevo-X à
-/// MrAurevo : GitHub redirige l'ancienne adresse et `html_url` porte alors le nouveau nom.
-/// Noms exacts, comparés en minuscules. L'adresse demandée ne change pas.
+const RELEASES_REPO: &str = "MrAurevo/CryptoView-Linux";
+/// Propriétaires acceptés pour la page de release : MrAurevo, et Mr-Aurevo-X, l'ancien
+/// propriétaire, dont GitHub redirige les adresses. Noms exacts, comparés en minuscules.
 const RELEASE_OWNERS: [&str; 2] = ["mr-aurevo-x", "mraurevo"];
 const GITHUB_API_HOST: &str = "api.github.com";
 
@@ -1099,10 +1098,10 @@ mod tests {
             "https://github.com/someone/CryptoView-Releases/releases/tag/v0.2.0"
         ));
         assert!(!super::release_url_ok(
-            "http://github.com/Mr-Aurevo-X/CryptoView-Releases/releases/tag/v0.2.0"
+            "http://github.com/MrAurevo/CryptoView-Releases/releases/tag/v0.2.0"
         ));
         assert!(!super::release_url_ok(
-            "https://evil.example/Mr-Aurevo-X/CryptoView-Releases/releases/x"
+            "https://evil.example/MrAurevo/CryptoView-Releases/releases/x"
         ));
     }
 
@@ -1178,13 +1177,13 @@ mod tests {
     #[test]
     fn releases_repo_matches_the_platform() {
         #[cfg(target_os = "linux")]
-        assert_eq!(super::RELEASES_REPO, "Mr-Aurevo-X/CryptoView-Linux");
+        assert_eq!(super::RELEASES_REPO, "MrAurevo/CryptoView-Linux");
         #[cfg(not(target_os = "linux"))]
-        assert_eq!(super::RELEASES_REPO, "Mr-Aurevo-X/CryptoView-Releases");
+        assert_eq!(super::RELEASES_REPO, "MrAurevo/CryptoView-Releases");
         // Une page de l'autre plateforme n'est jamais proposée.
         #[cfg(target_os = "linux")]
         assert!(!super::release_url_ok(
-            "https://github.com/Mr-Aurevo-X/CryptoView-Releases/releases/tag/v0.2.0"
+            "https://github.com/MrAurevo/CryptoView-Releases/releases/tag/v0.2.0"
         ));
         // Opt-in sous Linux : sans réglage, pas de vérification.
         assert_eq!(
